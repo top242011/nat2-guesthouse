@@ -2,7 +2,7 @@
   "meta": {
     "home": {
       "title": "NAT 2 Guesthouse: quiet budget rooms near Khaosan Road",
-      "description": "A {rooms}-room guesthouse on Soi Post Office, Phra Nakhon, {khaosanMin} minutes' walk from Khaosan Road. Fan and air-con rooms, free Wi-Fi, Thai restaurant, pool table."
+      "description": "A {rooms}-room guesthouse on Soi Post Office, Phra Nakhon, {khaosanMin} minutes' walk from Khaosan Road. Fan and air-con rooms, free Wi-Fi, on-site cafe and restaurant, pool table."
     },
     "rooms": {
       "title": "Rooms: fan or air-con, shared or private bathroom | NAT 2",
@@ -23,8 +23,7 @@
     "root": {
       "title": "NAT 2 Guesthouse, Bangkok: choose English or Thai",
       "description": "NAT 2 Guesthouse on Soi Post Office, Phra Nakhon, Bangkok, near Khaosan Road. Read the site in English or in Thai."
-    },
-    "ogAlt": "Drawing of a quiet Bangkok lane with a red postbox, beside the words NAT 2 Guesthouse"
+    }
   },
   "nav": {
     "label": "Main",
@@ -44,7 +43,7 @@
   "hero": {
     "kicker": "Soi Post Office · Phra Nakhon · Bangkok",
     "h1": "Your Quiet Corner Steps from Khaosan Road",
-    "lead": "NAT 2 Guesthouse is a {rooms}-room budget guesthouse on Soi Post Office in Phra Nakhon, Bangkok, a {khaosanMin} minute walk from Khaosan Road. It has fan and air-conditioned rooms with shared or private bathrooms, free Wi-Fi, a Thai restaurant and a pool table. Quiet hours are {quietFrom}–{quietTo}.",
+    "lead": "NAT 2 Guesthouse is a {rooms}-room budget guesthouse on Soi Post Office in Phra Nakhon, Bangkok, a {khaosanMin} minute walk from Khaosan Road. It has fan and air-conditioned rooms with shared or private bathrooms, free Wi-Fi, a pool table, and our on-site cafe and restaurant. Quiet hours are {quietFrom}–{quietTo}.",
     "checkRooms": "Check rooms",
     "howToGet": "How to get here",
     "badgesLabel": "At a glance",
@@ -57,10 +56,22 @@
   },
   "strip": {
     "label": "What is close by",
-    "khaosan": { "value": "{khaosanMin} min", "label": "walk to Khaosan Road" },
-    "palace": { "value": "~{palaceMin} min", "label": "to the Grand Palace & Wat Phra Kaew" },
-    "democracy": { "value": "{democracyMin} min", "label": "to Democracy Monument" },
-    "onsite": { "value": "Downstairs", "label": "restaurant and pool table on site" }
+    "khaosan": {
+      "value": "{khaosanMin} min",
+      "label": "walk to Khaosan Road"
+    },
+    "palace": {
+      "value": "~{palaceMin} min",
+      "label": "to the Grand Palace & Wat Phra Kaew"
+    },
+    "democracy": {
+      "value": "{democracyMin} min",
+      "label": "to Democracy Monument"
+    },
+    "onsite": {
+      "value": "Downstairs",
+      "label": "our cafe, restaurant and pool table"
+    }
   },
   "rooms": {
     "h2": "Rooms, told as they are",
@@ -138,7 +149,7 @@
   "food": {
     "h2": "Food, pool table and a place to sit",
     "intro": "Come downstairs for a plate of Thai food, a frame of pool or the match on TV. In the evening, keep in mind that people upstairs are sleeping from {quietFrom}.",
-    "restaurantH3": "NAT2, the Thai restaurant",
+    "restaurantH3": "Our on-site cafe and restaurant",
     "restaurantText": "Budget-friendly local dishes without leaving the building.",
     "poolH3": "Pool table and live sports",
     "poolText": "Rack up a game, or watch live sports with other guests.",
@@ -150,7 +161,7 @@
   },
   "amenities": {
     "wifi": "Free Wi-Fi",
-    "restaurant": "NAT2 Thai restaurant",
+    "restaurant": "On-site cafe and restaurant",
     "pool": "Pool table",
     "sports": "Live sports on TV",
     "garden": "Garden and terrace",
@@ -192,21 +203,60 @@
     "postmark": "min"
   },
   "places": {
-    "watBowon": { "name": "Wat Bowonniwet", "text": "A royal temple at the Banglamphu end of the old town. Cover shoulders and knees." },
-    "khaosan": { "name": "Khaosan Road", "text": "Stalls, bars and late nights. Close enough to visit, far enough to leave." },
-    "democracy": { "name": "Democracy Monument", "text": "The big landmark in the middle of Ratchadamnoen Klang, handy for giving directions." },
-    "giantSwing": { "name": "Giant Swing", "text": "The tall red frame standing in front of Wat Suthat." },
-    "sanamLuang": { "name": "Sanam Luang", "text": "The wide royal field on the way to the palace." },
-    "grandPalace": { "name": "Grand Palace & Wat Phra Kaew", "text": "Home of the Emerald Buddha. The dress code is strict, so wear long trousers or a long skirt." },
-    "watPho": { "name": "Wat Pho", "text": "The temple of the Reclining Buddha, just past the palace." }
+    "watBowon": {
+      "name": "Wat Bowonniwet",
+      "text": "A royal temple at the Banglamphu end of the old town. Cover shoulders and knees."
+    },
+    "khaosan": {
+      "name": "Khaosan Road",
+      "text": "Stalls, bars and late nights. Close enough to visit, far enough to leave."
+    },
+    "democracy": {
+      "name": "Democracy Monument",
+      "text": "The big landmark in the middle of Ratchadamnoen Klang, handy for giving directions."
+    },
+    "giantSwing": {
+      "name": "Giant Swing",
+      "text": "The tall red frame standing in front of Wat Suthat."
+    },
+    "sanamLuang": {
+      "name": "Sanam Luang",
+      "text": "The wide royal field on the way to the palace."
+    },
+    "grandPalace": {
+      "name": "Grand Palace & Wat Phra Kaew",
+      "text": "Home of the Emerald Buddha. The dress code is strict, so wear long trousers or a long skirt."
+    },
+    "watPho": {
+      "name": "Wat Pho",
+      "text": "The temple of the Reclining Buddha, just past the palace."
+    }
   },
   "foodSpots": {
-    "streetFood": { "name": "Banglamphu street food", "text": "Carts and shopfront kitchens around the neighbourhood." },
-    "methavalai": { "name": "Methavalai Sorndaeng", "text": "A long-established Thai restaurant by the Democracy Monument." },
-    "kruaApsorn": { "name": "Krua Apsorn, Dinso Road", "text": "Thai home-style cooking." },
-    "thipsamai": { "name": "Thipsamai", "text": "Known for pad thai." },
-    "ratNa": { "name": "Rat Na Yot Phak 40 Years", "text": "Rat na: wide noodles in gravy with young greens." },
-    "ethos": { "name": "Ethos Vegetarian", "text": "A vegetarian restaurant." }
+    "streetFood": {
+      "name": "Banglamphu street food",
+      "text": "Carts and shopfront kitchens around the neighbourhood."
+    },
+    "methavalai": {
+      "name": "Methavalai Sorndaeng",
+      "text": "A long-established Thai restaurant by the Democracy Monument."
+    },
+    "kruaApsorn": {
+      "name": "Krua Apsorn, Dinso Road",
+      "text": "Thai home-style cooking."
+    },
+    "thipsamai": {
+      "name": "Thipsamai",
+      "text": "Known for pad thai."
+    },
+    "ratNa": {
+      "name": "Rat Na Yot Phak 40 Years",
+      "text": "Rat na: wide noodles in gravy with young greens."
+    },
+    "ethos": {
+      "name": "Ethos Vegetarian",
+      "text": "A vegetarian restaurant."
+    }
   },
   "getting": {
     "h2": "Getting here",
@@ -327,34 +377,82 @@
     "h1": "Questions guests ask before booking NAT 2",
     "lead": "Check-in at NAT 2 Guesthouse is {checkInFrom}–{checkInTo} and check-out is {checkOutFrom}–{checkOutTo}, with quiet hours from {quietFrom} to {quietTo}. Rooms come with a fan or air-conditioning, and a shared or private bathroom. Below are short, direct answers, including what to ask us about before you book.",
     "items": {
-      "checkIn": { "q": "What time is check-in?", "a": "Check-in is from {checkInFrom} to {checkInTo}." },
-      "checkOut": { "q": "What time is check-out?", "a": "Check-out is between {checkOutFrom} and {checkOutTo}." },
-      "late": { "q": "My flight lands late. Can I still check in?", "a": "Check-in closes at {checkInTo}, so ask us before you book if you will arrive later than that. Send your arrival time with your message." },
+      "checkIn": {
+        "q": "What time is check-in?",
+        "a": "Check-in is from {checkInFrom} to {checkInTo}."
+      },
+      "checkOut": {
+        "q": "What time is check-out?",
+        "a": "Check-out is between {checkOutFrom} and {checkOutTo}."
+      },
+      "late": {
+        "q": "My flight lands late. Can I still check in?",
+        "a": "Check-in closes at {checkInTo}, so ask us before you book if you will arrive later than that. Send your arrival time with your message."
+      },
       "night": {
         "q": "Is someone at the front desk all night?",
         "unconfirmed": "Please ask us before you book, because we can't promise a night desk here yet. Tell us your arrival and departure times.",
         "yes": "Yes, someone is at the front desk through the night.",
         "no": "No, the front desk is not staffed all night."
       },
-      "luggage": { "q": "Can I leave my bags before check-in or after check-out?", "a": "Yes, there is luggage storage, and there are lockers. Ask us about times and any charge." },
-      "khaosan": { "q": "How far is Khaosan Road?", "a": "Khaosan Road is {khaosanM} metres away, a {khaosanMin} minute walk." },
-      "quiet": { "q": "Is it quiet at night, being so close to Khaosan?", "a": "The guesthouse is on Soi Post Office rather than on Khaosan Road itself, and quiet hours run from {quietFrom} to {quietTo}. Bangkok is still a city, so light sleepers may want earplugs." },
-      "cooling": { "q": "Do rooms have a fan or air-conditioning?", "a": "Both kinds are available: fan rooms and air-conditioned rooms. Check the room type before you book." },
-      "bathroom": { "q": "Do rooms have a private bathroom?", "a": "Some do: choose a private-bathroom room, or a fan room that uses the shared bathroom." },
-      "mattress": { "q": "Are the beds soft or firm?", "a": "Firm: the mattresses are the traditional Thai kind." },
-      "wifi": { "q": "Is the Wi-Fi free?", "a": "Yes, Wi-Fi is free." },
-      "food": { "q": "Can I eat at the guesthouse?", "a": "Yes, the NAT2 restaurant on site serves Thai food at budget-friendly prices." },
-      "laundry": { "q": "Can I get laundry done?", "a": "Yes, there is a laundry service. Ask us the price and how long it takes." },
-      "parking": { "q": "Is there parking?", "a": "No, there is no on-site parking." },
+      "luggage": {
+        "q": "Can I leave my bags before check-in or after check-out?",
+        "a": "Yes, there is luggage storage, and there are lockers. Ask us about times and any charge."
+      },
+      "khaosan": {
+        "q": "How far is Khaosan Road?",
+        "a": "Khaosan Road is {khaosanM} metres away, a {khaosanMin} minute walk."
+      },
+      "quiet": {
+        "q": "Is it quiet at night, being so close to Khaosan?",
+        "a": "The guesthouse is on Soi Post Office rather than on Khaosan Road itself, and quiet hours run from {quietFrom} to {quietTo}. Bangkok is still a city, so light sleepers may want earplugs."
+      },
+      "cooling": {
+        "q": "Do rooms have a fan or air-conditioning?",
+        "a": "Both kinds are available: fan rooms and air-conditioned rooms. Check the room type before you book."
+      },
+      "bathroom": {
+        "q": "Do rooms have a private bathroom?",
+        "a": "Some do: choose a private-bathroom room, or a fan room that uses the shared bathroom."
+      },
+      "mattress": {
+        "q": "Are the beds soft or firm?",
+        "a": "Firm: the mattresses are the traditional Thai kind."
+      },
+      "wifi": {
+        "q": "Is the Wi-Fi free?",
+        "a": "Yes, Wi-Fi is free."
+      },
+      "food": {
+        "q": "Can I eat at the guesthouse?",
+        "a": "Yes, our on-site cafe and restaurant serves Thai food at budget-friendly prices."
+      },
+      "laundry": {
+        "q": "Can I get laundry done?",
+        "a": "Yes, there is a laundry service. Ask us the price and how long it takes."
+      },
+      "parking": {
+        "q": "Is there parking?",
+        "a": "No, there is no on-site parking."
+      },
       "payment": {
         "q": "Can I pay by card, or do I need cash?",
         "unconfirmed": "Please ask us before you book which ways to pay we accept.",
         "yes": "Yes, you can pay by card.",
         "no": "Please bring cash, because we do not take cards."
       },
-      "bkk": { "q": "How do I get here from Suvarnabhumi Airport?", "a": "Take the S1 bus for {s1Fare} baht in cash and get off near Democracy Monument, Khaosan Road or Wat Bowonniwet. Check the bus hours before you travel." },
-      "dmk": { "q": "How do I get here from Don Mueang Airport?", "a": "Take a taxi or Grab; it is about {dmkKm} km." },
-      "mrt": { "q": "Which MRT station is closest?", "a": "Sam Yot is the closest MRT station we point guests to, {samYotKm} km away or about {samYotMin} minutes on foot." },
+      "bkk": {
+        "q": "How do I get here from Suvarnabhumi Airport?",
+        "a": "Take the S1 bus for {s1Fare} baht in cash and get off near Democracy Monument, Khaosan Road or Wat Bowonniwet. Check the bus hours before you travel."
+      },
+      "dmk": {
+        "q": "How do I get here from Don Mueang Airport?",
+        "a": "Take a taxi or Grab; it is about {dmkKm} km."
+      },
+      "mrt": {
+        "q": "Which MRT station is closest?",
+        "a": "Sam Yot is the closest MRT station we point guests to, {samYotKm} km away or about {samYotMin} minutes on foot."
+      },
       "pets": {
         "q": "Can I bring a pet?",
         "unconfirmed": "Please ask us before you book if you want to bring a pet.",
@@ -372,7 +470,10 @@
         "unconfirmed": "Try {phone1} or {phone2}; both are numbers for the guesthouse.",
         "set": "Call {mainPhone}. If there is no answer, try {otherPhone}."
       },
-      "book": { "q": "How do I book a room?", "a": "Send us your dates by Facebook Messenger or phone; the form on our home and rooms pages writes the message for you. A room is held only once we confirm it." }
+      "book": {
+        "q": "How do I book a room?",
+        "a": "Send us your dates by Facebook Messenger or phone; the form on our home and rooms pages writes the message for you. A room is held only once we confirm it."
+      }
     }
   },
   "footer": {
@@ -386,18 +487,70 @@
     "pages": "Pages"
   },
   "images": {
-    "hero": { "drawing": "Drawing of a quiet lane at dusk with shophouses, a warm street lamp and a red postbox", "photo": "NAT 2 Guesthouse" },
-    "room-single-fan": { "drawing": "Drawing of a single bed, a standing fan and a window", "photo": "Standard single fan room with shared bathroom at NAT 2" },
-    "room-twin-fan": { "drawing": "Drawing of two single beds and a ceiling fan", "photo": "Budget twin fan room at NAT 2" },
-    "room-single-fan-private": { "drawing": "Drawing of a bed and fan beside a door to a private shower", "photo": "Single fan room with private bathroom at NAT 2" },
-    "room-double-ac": { "drawing": "Drawing of a double bed under an air-conditioner", "photo": "Standard double air-conditioned room at NAT 2" },
-    "room-twin-ac": { "drawing": "Drawing of twin beds under an air-conditioner", "photo": "Standard twin air-conditioned room at NAT 2" },
-    "room-double": { "drawing": "Drawing of a wide double bed in a larger room", "photo": "Double Bed Room, 23 sqm, at NAT 2" },
-    "pool-table": { "drawing": "Drawing of a pool table under a hanging lamp", "photo": "Pool table at NAT 2 Guesthouse" },
-    "area-khaosan": { "drawing": "Drawing of a street with signs, stalls and strings of lights", "photo": "Khaosan Road" },
-    "area-democracy": { "drawing": "Drawing of the Democracy Monument on Ratchadamnoen", "photo": "Democracy Monument" },
-    "area-grand-palace": { "drawing": "Drawing of temple roofs and a golden stupa behind a white wall", "photo": "The Grand Palace and Wat Phra Kaew" },
-    "area-food": { "drawing": "Drawing of a street food cart with steaming pots", "photo": "Street food in Banglamphu" }
+    "hero": {
+      "drawing": "Drawing of a quiet lane at dusk with shophouses, a warm street lamp and a red postbox",
+      "photo": "NAT 2 Guesthouse"
+    },
+    "room-single-fan": {
+      "drawing": "Illustration: one single bed and a fan in the room, with the shared bathroom outside down the hall",
+      "photo": "Standard single fan room with shared bathroom at NAT 2"
+    },
+    "room-twin-fan": {
+      "drawing": "Illustration: two single beds and a fan in the room, with the shared bathroom outside down the hall",
+      "photo": "Budget twin fan room at NAT 2"
+    },
+    "room-single-fan-private": {
+      "drawing": "Illustration: one bed and a fan, with a private shower and toilet inside the room",
+      "photo": "Single fan room with private bathroom at NAT 2"
+    },
+    "room-double-ac": {
+      "drawing": "Illustration: one double bed and an air-conditioner, with a private shower and toilet inside the room",
+      "photo": "Standard double air-conditioned room at NAT 2"
+    },
+    "room-twin-ac": {
+      "drawing": "Illustration: two single beds and an air-conditioner, with a private shower and toilet inside the room",
+      "photo": "Standard twin air-conditioned room at NAT 2"
+    },
+    "room-double": {
+      "drawing": "Illustration: one double bed, with question marks for cooling and bathroom, which you should ask about",
+      "photo": "Double Bed Room, 23 sqm, at NAT 2"
+    },
+    "pool-table": {
+      "drawing": "Drawing of a pool table under a hanging lamp",
+      "photo": "A pool table with blue cloth on a tiled floor, with stools, tables and red-brown chairs behind it"
+    },
+    "area-khaosan": {
+      "drawing": "Drawing of a street with signs, stalls and strings of lights",
+      "photo": "Khaosan Road"
+    },
+    "area-democracy": {
+      "drawing": "Drawing of the Democracy Monument on Ratchadamnoen",
+      "photo": "Democracy Monument"
+    },
+    "area-grand-palace": {
+      "drawing": "Drawing of temple roofs and a golden stupa behind a white wall",
+      "photo": "The Grand Palace and Wat Phra Kaew"
+    },
+    "area-food": {
+      "drawing": "Drawing of a street food cart with steaming pots",
+      "photo": "Street food in Banglamphu"
+    },
+    "cafe-front": {
+      "drawing": "A pool table with blue cloth in front of a cafe entrance with a black sign, brown round stools and a round window",
+      "photo": "A pool table with blue cloth in front of a cafe entrance with a black sign, brown round stools and a round window"
+    },
+    "dining-room": {
+      "drawing": "A white room with square tables, red-brown chairs, potted plants and the lower half of a round window",
+      "photo": "A white room with square tables, red-brown chairs, potted plants and the lower half of a round window"
+    },
+    "dining-window": {
+      "drawing": "A large round window lettered Hello! and hung with garlands, above tables, chairs and potted plants",
+      "photo": "A large round window lettered Hello! and hung with garlands, above tables, chairs and potted plants"
+    },
+    "cafe-interior": {
+      "drawing": "A room with a dark wall, black chairs, marble-patterned tables and a round window",
+      "photo": "A room with a dark wall, black chairs, marble-patterned tables and a round window"
+    }
   },
   "root": {
     "h1": "NAT 2 Guesthouse",
@@ -410,5 +563,6 @@
     "h1": "This letter has no address",
     "text": "The page you asked for is not here.",
     "home": "Go to the home page"
-  }
+  },
+  "illustration": "Illustration"
 }

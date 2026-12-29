@@ -38,6 +38,11 @@ const load = (file) => {
 
 /** A picture that exists but does not decode still shows as broken. */
 function checkPicture(file) {
+  if (file.endsWith(".webp") || file.endsWith(".avif")) {
+    const head = readFileSync(file).subarray(0, 12).toString("latin1");
+    expect(file.endsWith(".webp") ? head.startsWith("RIFF") : head.slice(4, 8) === "ftyp", `not a real picture: ${file}`);
+    return;
+  }
   if (file.endsWith(".jpg") || file.endsWith(".png")) {
     const magic = readFileSync(file).subarray(0, 4).toString("hex");
     expect(file.endsWith(".jpg") ? magic.startsWith("ffd8") : magic === "89504e47", `not a real picture: ${file}`);
@@ -125,11 +130,23 @@ for (const { file, lang, page, isRoot } of expected) {
   expect(/noindex/.test(robots) === !site.indexable, `robots "${robots}" does not match indexable: ${site.indexable}`);
   expect(all("h1").length === 1, `has ${all("h1").length} <h1> elements`);
 
-  for (const [selector, attr] of [["a", "href"], ["link", "href"], ["img", "src"], ["source", "srcset"], ["script", "src"]])
+  for (const [selector, attr] of [["a", "href"], ["link", "href"], ["img", "src"], ["script", "src"]])
     for (const el of all(selector)) checkTarget(el.getAttribute(attr), file, `${selector} ${attr}`);
+  for (const el of all("img, source"))
+    for (const candidate of (el.getAttribute("srcset") ?? el.getAttribute("srcSet") ?? "").split(",").filter(Boolean))
+      checkTarget(candidate.trim().split(" ")[0], file, "picture size");
   for (const el of all('meta[property="og:image"], meta[name="twitter:image"]'))
     checkTarget(el.getAttribute("content"), file, "sharing picture");
-  for (const img of all("img")) expect((img.getAttribute("alt") ?? "").trim(), `picture without alt: ${img.getAttribute("src")}`);
+  let eager = 0;
+  for (const img of all("img")) {
+    const src = img.getAttribute("src");
+    expect((img.getAttribute("alt") ?? "").trim(), `picture without alt: ${src}`);
+    expect(img.getAttribute("width") && img.getAttribute("height"), `picture without width and height: ${src}`);
+    if (img.getAttribute("loading") !== "lazy") eager++;
+    if (src?.endsWith(".svg"))
+      expect(img.parentNode.querySelector("figcaption"), `drawing not labelled as an illustration: ${src}`);
+  }
+  expect(eager <= 1, `${eager} pictures load at once, only the first one should`);
 
   // ---- structured data -------------------------------------------------
   const data = [];

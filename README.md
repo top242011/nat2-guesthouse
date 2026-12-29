@@ -25,9 +25,13 @@ All of it is in `src/config/property.ts`. A button with an empty value is not sh
 | `policies.receptionHours` | unconfirmed | same |
 | `policies.cardPayment` | unconfirmed | same |
 | `policies.mainPhone` | unconfirmed | both numbers shown as equals |
-| `public/images/*.jpg` | none | drawings are shown |
+| `cafeName` | unconfirmed | "our on-site cafe and restaurant", no name told to search engines |
+| `public/images/*.jpg` | 5 photos | drawings, labelled "Illustration", stand in for the rest |
 
 Please also confirm:
+
+- **The name of the cafe and restaurant.** The sign in the photos says "2:4 Haus
+  Cafe'", the brief says "NAT2".
 
 - **S1 airport bus hours.** The site says about 05:00–21:45 with "check before you
   travel". Suvarnabhumi Airport's own page listed 06:00–17:00.
@@ -36,12 +40,43 @@ Please also confirm:
 
 ## Photos
 
-Put a `.jpg` with one of these names in `public/images/`, then commit. No code changes.
-Use your own photos, about 1600 px wide and under 300 KB.
+**Change the main picture after the festive season.** The front-of-cafe photo shows
+seasonal decoration. Add the photo of the lane as `public/images/hero.jpg` and it
+takes over the top of the home page and the sharing pictures, with no code changes.
+The other four photos show the decoration too: replace each under its own file name.
 
-`hero` · `room-single-fan` · `room-twin-fan` · `room-single-fan-private` ·
-`room-double-ac` · `room-twin-ac` · `room-double` · `pool-table` · `area-khaosan` ·
-`area-democracy` · `area-grand-palace` · `area-food`
+To replace or add a picture, put a `.jpg` with that name in `public/images/` and
+commit. Every build makes the smaller AVIF, WebP and JPEG copies, removes camera
+data and labels only drawings as "Illustration". Describe a changed photo in
+`images.<name>.photo` in `messages/en.json` and `messages/th.json`.
+
+In use now: `cafe-front` · `pool-table` · `dining-room` · `dining-window` ·
+`cafe-interior`.
+
+**Edited photos:** bottles and a drinks brand sign visible behind the glass in
+`cafe-front.jpg`, and reflected bottles in `dining-window.jpg`, are blurred, because
+Thai rules restrict alcohol advertising. Keep bottles and brand signs out of new
+photos.
+
+### Photos to ask the guesthouse for
+
+Format for all: JPG, landscape (4:3), at least 1600 px wide, taken in daylight, no
+people who have not agreed, no bottles or alcohol signs, no seasonal decoration.
+Your own photos only, not ones from booking sites or Google.
+
+| File name | What it should show |
+| --- | --- |
+| `hero.jpg` | The lane (Soi Post Office) with the guesthouse entrance, sign readable |
+| `room-single-fan.jpg` | Single room with fan, shared bathroom: the whole bed and the fan |
+| `room-twin-fan.jpg` | Twin room with fan, shared bathroom: both beds and the fan |
+| `room-single-fan-private.jpg` | Single room with fan and own bathroom: bed, fan and the bathroom door open |
+| `room-double-ac.jpg` | Air-con double with own bathroom: the double bed, the air-conditioner, the bathroom door |
+| `room-twin-ac.jpg` | Air-con twin with own bathroom: both beds, the air-conditioner, the bathroom door |
+| `room-double.jpg` | The 23 sqm double bed room: the whole room. Also tell us: fan or air-con, own or shared bathroom |
+| `area-khaosan.jpg` | Khaosan Road in daytime |
+| `area-democracy.jpg` | Democracy Monument |
+| `area-grand-palace.jpg` | Grand Palace or Wat Phra Kaew from outside |
+| `area-food.jpg` | Food stalls in Banglamphu |
 
 ## Where things are
 
@@ -66,9 +101,10 @@ npm run build && npm run check:seo && npm run preview
 canonical or language pair, a second H1, structured data that is invalid or differs
 from the visible text, or a broken link or picture.
 
-`npm run art` redraws the stand-in pictures. `node scripts/make-og.mjs` remakes the
-sharing pictures and icons (needs Playwright with Chromium); run it if the name or
-headline changes.
+`npm run art` redraws the stand-in pictures. The sharing pictures are made at every
+build from the hero photo and the words in `assets/`; `node scripts/make-og.mjs`
+remakes the words and icons (needs Playwright with Chromium) if the name or headline
+changes.
 
 ## Publishing
 

@@ -40,7 +40,7 @@ export default async function Neighborhood({ params }: Props) {
             <h2 id="sights-h">{n.sightsH2}</h2>
             <div className="views">
               {views.map((view) => (
-                <Picture key={view} name={view} lang={lang} className="view-img" />
+                <Picture key={view} name={view} lang={lang} sizes="(min-width: 48rem) 22rem, 100vw" className="view-img" />
               ))}
             </div>
             <ul className="walks walks-long">
@@ -71,7 +71,7 @@ export default async function Neighborhood({ params }: Props) {
             <h2 id="food-h">{n.foodH2}</h2>
             <p className="section-intro">{n.foodIntro}</p>
             <div className="split">
-              <Picture name="area-food" lang={lang} className="view-img" />
+              <Picture name="area-food" lang={lang} sizes="(min-width: 56rem) 28rem, 100vw" className="view-img" />
               <ul className="spots">
                 {food.map((id) => (
                   <li key={id}>

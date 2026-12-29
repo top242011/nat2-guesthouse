@@ -16,8 +16,8 @@ const C = {
   dusk: "#241c19",
   wood: "#7a4a2e",
   white: "#fffdf8",
-  blue: "#7d9aa0",
 };
+const BLUE = "#2486c8";
 
 const line = `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`;
 const rect = (x, y, w, h, fill, extra = line, rx = 0) =>
@@ -150,94 +150,120 @@ const heroWide =
   plant(770, 778, 1.1) +
   group(1010, 552, 1.45, postbox);
 
-const heroTall =
-  sky(780, 1520) +
-  lights(-20, 860, 800, 800, 80, 11) +
-  shophouse(-70, 1380, 240, 2, "#b9a58c", C.sage, [1, 2]) +
-  shophouse(170, 1380, 200, 1, "#d8c7a8", C.red, [0]) +
-  shophouse(370, 1380, 220, 3, "#8fa08f", C.terra, [1, 4]) +
-  shophouse(590, 1380, 250, 2, "#c9774f", C.sage, [0, 3]) +
-  street(780, 1380, 140) +
-  streetSign(46, 1178) +
-  lamp(664, 1090, 296) +
-  plant(250, 1352, 1.5) +
-  plant(640, 1356, 1.3) +
-  group(328, 1062, 1.82, postbox);
+// Room pictures show only what differs between room types: how many beds and how
+// wide, fan or air-conditioner, and whether the shower is inside the room.
+// The colours are the house's: white walls, dark beams, red-brown wood, blue cloth.
 
-/** A guest room: wall, floor, window; `things` are placed on top. */
-function room(wall, things) {
+const beam = rect(-10, -10, 820, 52, "#33241d", "") + rect(-10, 42, 820, 8, "#4a342a", "");
+const floor = (x, w) =>
+  rect(x, 440, w, 160, "#8c4a32", "") +
+  times(4, (i) => path(`M${x} ${470 + i * 34}h${w}`, "none", `stroke="#5e2f20" stroke-width="3"`)) +
+  path(`M${x} 440h${w}`);
+
+/** One bed seen from the foot; `pillows` is 1 for a single, 2 for a double. */
+const bed = (x, w, pillows = 1) => {
+  const y = 392;
+  const pw = (w - 30 - (pillows - 1) * 12) / pillows;
   return (
-    rect(0, 0, 800, 600, wall, "") +
-    rect(0, 440, 800, 160, "#b98a5e", "") +
-    times(5, (i) => path(`M0 ${462 + i * 30}H800`, "none", `stroke="${C.wood}" stroke-width="2" opacity=".6"`)) +
-    path("M0 440H800") +
-    rect(70, 80, 190, 180, C.glow) +
-    rect(84, 94, 162, 152, "#bcd0cc") +
-    path("M165 94v152M84 170h162") +
-    rect(54, 260, 222, 16, C.wood) +
-    path("M70 80C110 130 100 210 56 262V80z", C.terra) +
-    path("M260 80C220 130 230 210 274 262V80z", C.terra) +
-    things
+    rect(x, y - 110, w, 120, C.wood, line, 14) +
+    times(pillows, (i) => rect(x + 15 + i * (pw + 12), y - 58, pw, 46, C.white, line, 14)) +
+    rect(x - 8, y - 18, w + 16, 78, C.white, line, 10) +
+    rect(x - 8, y + 16, w + 16, 82, BLUE, line, 8) +
+    path(`M${x - 8} ${y + 38}h${w + 16}`, "none", `stroke="${C.cream}" stroke-width="6"`) +
+    rect(x + 4, y + 98, 16, 30, C.ink, "") +
+    rect(x + w - 20, y + 98, 16, 30, C.ink, "")
   );
-}
+};
 
-const bed = (x, y, w, cover) =>
-  rect(x, y - 96, w, 100, C.wood, line, 14) +
-  rect(x + 16, y - 54, w - 32, 42, C.white, line, 14) +
-  rect(x - 6, y - 16, w + 12, 74, C.white, line, 10) +
-  rect(x - 6, y + 14, w + 12, 76, cover, line, 8) +
-  path(`M${x - 6} ${y + 34}h${w + 12}`, "none", `stroke="${C.cream}" stroke-width="6"`) +
-  rect(x + 4, y + 90, 16, 28, C.ink, "") +
-  rect(x + w - 20, y + 90, 16, 28, C.ink, "");
-
-const standFan = (x, y) =>
-  group(
-    x,
-    y,
-    1,
-    rect(-6, 0, 12, 150, C.ink, "") +
-      path("M-46 162C-30 142 30 142 46 162Z", C.sage) +
-      circle(0, -40, 62, C.cream) +
-      times(3, (i) => `<path transform="rotate(${i * 120} 0 -40)" d="M0 -40C-34 -66 -22 -98 4 -92C22 -82 16 -54 0 -40Z" fill="${C.sage}" ${line}/>`) +
-      circle(0, -40, 12, C.amber) +
-      circle(0, -40, 62, "none"),
-  );
-
-const ceilingFan = (x) =>
-  rect(x - 5, 0, 10, 60, C.ink, "") +
-  path(`M${x} 74c-60 -26 -140 -16 -150 6c40 20 110 10 150 -6Z`, C.wood) +
-  path(`M${x} 74c60 -26 140 -16 150 6c-40 20 -110 10 -150 -6Z`, C.wood) +
-  circle(x, 72, 22, C.amber);
+const wallFan = (x, y) =>
+  rect(x - 7, y - 90, 14, 40, C.ink, "") +
+  circle(x, y, 68, C.cream) +
+  times(3, (i) => `<path transform="rotate(${i * 120} ${x} ${y})" d="M${x} ${y}c-36 -28 -24 -66 4 -60c20 10 14 48 -4 60Z" fill="${BLUE}" ${line}/>`) +
+  circle(x, y, 13, C.amber) +
+  circle(x, y, 68, "none") +
+  circle(x, y, 46, "none", `stroke="${C.ink}" stroke-width="2" opacity=".5"`);
 
 const aircon = (x, y) =>
-  rect(x, y, 210, 66, C.white, line, 14) +
-  path(`M${x + 18} ${y + 46}h174`) +
-  circle(x + 180, y + 20, 5, C.sage, "") +
+  rect(x, y, 220, 70, C.white, line, 14) +
+  path(`M${x + 18} ${y + 50}h184`) +
+  circle(x + 190, y + 20, 5, C.sage, "") +
   times(3, (i) =>
-    path(`M${x + 40 + i * 62} ${y + 82}q14 16 0 32t0 32`, "none", `stroke="${C.blue}" stroke-width="5" stroke-linecap="round"`),
+    path(`M${x + 44 + i * 64} ${y + 86}q14 16 0 32t0 32`, "none", `stroke="${BLUE}" stroke-width="7" stroke-linecap="round"`),
   );
 
-const bathDoor =
-  rect(620, 130, 130, 312, C.wood) +
-  rect(636, 146, 98, 130, C.white) +
-  // shower
-  path("M660 250v-78q22 -22 44 0") +
-  path("M690 176h32l-6 14h-20z", C.blue) +
-  times(3, (i) => path(`M${694 + i * 10} 200v26`, "none", `stroke="${C.blue}" stroke-width="4" stroke-linecap="round"`)) +
-  circle(638, 310, 8, C.amber);
+const shower = (x, y) =>
+  path(`M${x} ${y + 150}V${y}q34 -30 66 0`, "none", `stroke="${C.ink}" stroke-width="7"`) +
+  path(`M${x + 50} ${y}h36l-6 18h-24z`, BLUE) +
+  times(3, (i) => path(`M${x + 56 + i * 12} ${y + 28}v34`, "none", `stroke="${BLUE}" stroke-width="6" stroke-linecap="round"`));
 
-const sideTable = (x) =>
-  rect(x, 420, 76, 80, C.wood, line, 6) +
-  path(`M${x + 38} 420v-36`) +
-  path(`M${x + 12} 384h52l-10 -40h-32z`, C.amber);
+const toilet = (x, y) =>
+  rect(x + 48, y - 70, 36, 74, C.white, line, 8) +
+  path(`M${x} ${y}h84c0 34 -18 48 -40 48s-44 -14 -44 -48Z`, C.white) +
+  rect(x + 26, y + 46, 34, 24, C.white);
+
+/** The shower and toilet are part of the room: tiles, no wall between. */
+const ownBathroom =
+  rect(556, 50, 244, 390, "#cfe3e6", "") +
+  times(5, (i) => path(`M${596 + i * 48} 50v390`, "none", `stroke="#fff" stroke-width="3"`)) +
+  times(8, (i) => path(`M556 ${90 + i * 48}h244`, "none", `stroke="#fff" stroke-width="3"`)) +
+  rect(556, 440, 244, 160, "#9fb4b8", "") +
+  path("M556 440h244M556 50v550", "none", `stroke="${C.ink}" stroke-width="5"`) +
+  shower(590, 140) +
+  toilet(668, 420);
+
+const person = (x, y) => circle(x, y, 13, C.cream, "") + path(`M${x - 18} ${y + 46}q0 -30 18 -30t18 30Z`, C.cream, "");
+
+/** A thick wall, then the corridor with the door everyone uses. */
+const sharedBathroom =
+  rect(540, 50, 260, 390, "#b8ada0", "") +
+  rect(540, 440, 260, 160, "#8b8178", "") +
+  path("M540 440h260") +
+  rect(524, 40, 28, 560, "#33241d", "") +
+  rect(602, 176, 150, 264, C.wood) +
+  circle(622, 318, 8, C.amber) +
+  rect(622, 202, 110, 86, C.sage, line, 8) +
+  person(655, 222) +
+  person(699, 222) +
+  path("M566 530h150m-30 -22l30 22l-30 22", "none", `stroke="${C.cream}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"`);
+
+const question = (x, y) =>
+  circle(x, y, 56, C.cream, `stroke="${C.ink}" stroke-width="3" stroke-dasharray="10 9"`) +
+  path(`M${x - 18} ${y - 14}c0 -30 40 -28 38 -2c-2 18 -20 14 -20 34`, "none", `stroke="${C.clay}" stroke-width="11" stroke-linecap="round"`) +
+  circle(x, y + 36, 7, C.clay, "");
+
+const room = (things, bathroom) => rect(0, 0, 800, 600, "#f6f3ec", "") + floor(0, 800) + bathroom + things + beam;
 
 const rooms = {
-  "room-single-fan": room(C.paper, bed(330, 400, 230, C.sage) + standFan(680, 330) + rect(330, 130, 120, 90, C.cream) + path("M344 204l30-36 22 24 18-16 22 28z", C.terra)),
-  "room-twin-fan": room("#e9dcc6", bed(110, 400, 230, C.terra) + bed(470, 400, 230, C.sage) + ceilingFan(480) + sideTable(368)),
-  "room-single-fan-private": room("#eadfce", bed(150, 400, 260, C.terra) + standFan(510, 330) + bathDoor),
-  "room-double-ac": room("#dfe3d8", aircon(430, 90) + bed(240, 400, 360, C.sage) + sideTable(660)),
-  "room-twin-ac": room("#e4e1d3", aircon(360, 80) + bed(100, 400, 250, C.sage) + bed(470, 400, 250, C.terra) + sideTable(372)),
-  "room-double": room(C.paper, bed(250, 400, 440, C.clay) + rect(380, 110, 180, 110, C.cream) + circle(430, 150, 18, C.amber) + path("M396 204l54-44 30 24 24-20 40 40z", C.sage)),
+  "room-single-fan": room(bed(180, 170) + wallFan(430, 180), sharedBathroom),
+  "room-twin-fan": room(bed(50, 170) + bed(300, 170) + wallFan(260, 160), sharedBathroom),
+  "room-single-fan-private": room(bed(130, 220) + wallFan(440, 180), ownBathroom),
+  "room-double-ac": room(bed(110, 340, 2) + aircon(170, 90), ownBathroom),
+  "room-twin-ac": room(bed(60, 190) + bed(320, 190) + aircon(175, 90), ownBathroom),
+  "room-double": room(bed(110, 340, 2) + question(280, 160), question(668, 260)),
+};
+
+// ---- the cafe and dining room -------------------------------------------
+
+/** The round "Hello!" window, the house's own shape. */
+const roundWindow = (x, y, r) =>
+  circle(x, y, r + 14, C.white) +
+  circle(x, y, r, "#24313a") +
+  `<text x="${x}" y="${y + r * 0.14}" font-family="Verdana,sans-serif" font-weight="700" font-size="${r * 0.42}" fill="${C.cream}" text-anchor="middle" textLength="${r * 1.45}" lengthAdjust="spacingAndGlyphs">Hello!</text>`;
+
+const chair = (x, y, seat) =>
+  path(`M${x} ${y}v170M${x + 70} ${y + 90}v80`, "none", `stroke="${C.ink}" stroke-width="9"`) +
+  rect(x - 6, y - 4, 40, 58, seat, line, 8) +
+  rect(x - 6, y + 86, 88, 20, seat, line, 6);
+
+const table = (x, y, w) => rect(x + w / 2 - 6, y, 12, 130, C.ink, "") + rect(x, y - 8, w, 24, C.wood, line, 4) + rect(x + w / 2 - 40, y + 124, 80, 12, C.ink, "", 4);
+
+const dining = (wall) =>
+  rect(0, 0, 800, 600, wall, "") + rect(0, 460, 800, 140, "#b9b4ac", "") + path("M0 460h800") + beam;
+
+const cafeRooms = {
+  "dining-window": dining("#f6f3ec") + roundWindow(400, 270, 180) + plant(110, 440, 1.3) + plant(690, 440, 1.3) + chair(170, 370, C.clay) + table(280, 440, 240),
+  "dining-room": dining("#f6f3ec") + roundWindow(400, 150, 110) + chair(90, 340, C.clay) + table(190, 410, 180) + chair(440, 340, C.clay) + table(540, 410, 180) + plant(740, 440, 1.1),
+  "cafe-interior": dining("#3a3836") + roundWindow(220, 240, 140) + chair(400, 350, "#111") + table(500, 420, 220),
 };
 
 const ball = (x, y, color) => circle(x, y, 15, color) + circle(x - 4, y - 5, 4, C.white, "");
@@ -248,7 +274,7 @@ const poolTable =
   path("M430 290C440 160 760 160 770 290Z", C.sage) +
   rect(540, 290, 120, 18, C.glow) +
   path("M230 470H970L1090 700H110Z", C.wood) +
-  path("M270 492H930L1024 672H176Z", "#3f7356") +
+  path("M270 492H930L1024 672H176Z", BLUE) +
   [
     [272, 494],
     [600, 494],
@@ -354,8 +380,8 @@ mkdirSync("public/images", { recursive: true });
 mkdirSync("public/icons", { recursive: true });
 const out = {
   hero: svg(1600, 900, heroWide, "xMaxYMax slice"),
-  "hero-tall": svg(780, 1520, heroTall, "xMidYMax slice"),
   ...Object.fromEntries(Object.entries(rooms).map(([name, body]) => [name, svg(800, 600, body)])),
+  ...Object.fromEntries(Object.entries(cafeRooms).map(([name, body]) => [name, svg(800, 600, body)])),
   "pool-table": svg(1200, 900, poolTable),
   "area-khaosan": svg(800, 600, khaosan),
   "area-democracy": svg(800, 600, democracy),

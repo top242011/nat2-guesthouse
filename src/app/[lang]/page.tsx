@@ -7,14 +7,13 @@ import { PageShell } from "@/components/PageShell";
 import { Picture } from "@/components/Picture";
 import { Postmark } from "@/components/Postmark";
 import { RoomList } from "@/components/RoomList";
-import { policies } from "@/config/property";
+import { cafeName, policies } from "@/config/property";
 import { sights } from "@/data/places";
 import { faqItems } from "@/lib/facts";
 import { getMessages, range, type Lang } from "@/lib/i18n";
-import { picture } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { amenityKeys, lodging } from "@/lib/schema";
-import { asset, href } from "@/lib/urls";
+import { href } from "@/lib/urls";
 import { distanceLabel } from "@/lib/walks";
 
 type Props = { params: Promise<{ lang: Lang }> };
@@ -26,22 +25,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { lang } = await params;
   const t = getMessages(lang);
-  const hero = picture("hero", lang);
   const near = ["khaosan", "democracy", "grandPalace", "watBowon"].map((id) => sights.find((p) => p.id === id)!);
   const homeFaq = faqItems(lang).filter((f) => ["khaosan", "quiet", "bathroom", "luggage"].includes(f.id));
   const gallery = [
     { image: "pool-table", title: t.food.poolH3, text: t.food.poolText },
-    { image: "area-food", title: t.food.restaurantH3, text: t.food.restaurantText },
+    { image: "dining-room", title: cafeName === "unconfirmed" ? t.food.restaurantH3 : cafeName, text: t.food.restaurantText },
   ] as const;
 
   return (
     <PageShell lang={lang} page="home">
       <section className="hero" aria-labelledby="hero-h">
-        <picture>
-          {!hero.isPhoto && <source media="(max-width: 767px)" srcSet={asset("/images/hero-tall.svg")} />}
-          {/* A plain <picture> picks the portrait drawing on phones. */}
-          <img src={hero.src} alt={hero.alt} width={1600} height={900} fetchPriority="high" className="hero-img" />
-        </picture>
+        <Picture name="hero" lang={lang} sizes="(min-width: 60rem) 58vw, 100vw" className="hero-img" priority />
         <div className="wrap hero-text">
           <div className="kicker">{t.hero.kicker}</div>
           <h1 id="hero-h">{t.hero.h1}</h1>
@@ -98,13 +92,19 @@ export default async function Home({ params }: Props) {
           <div className="gallery">
             {gallery.map((item) => (
               <article key={item.image} className="card">
-                <Picture name={item.image} lang={lang} width={1200} height={900} className="gallery-img" />
+                <Picture name={item.image} lang={lang} sizes="(min-width: 48rem) 40rem, 100vw" className="gallery-img" />
                 <div className="card-pad">
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
               </article>
             ))}
+          </div>
+          <div className="windows">
+            <Picture name="dining-window" lang={lang} sizes="(min-width: 48rem) 22rem, 80vw" className="round-window" />
+            <Picture name="cafe-interior" lang={lang} sizes="(min-width: 48rem) 40rem, 100vw" className="room-photo" />
+          </div>
+          <div className="notes">
             <article className="note">
               <h3>{t.food.gardenH3}</h3>
               <p>{t.food.gardenText}</p>

@@ -6,8 +6,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "node scripts/make-root.mjs && next dev",
-    "build": "node scripts/make-root.mjs && next build",
+    "dev": "node scripts/make-images.mjs && node scripts/make-root.mjs && next dev",
+    "build": "node scripts/make-images.mjs && node scripts/make-root.mjs && next build",
     "lint": "eslint . && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",
@@ -31,6 +31,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "node-html-parser": "9.0.25",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3"
   }

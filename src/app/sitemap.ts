@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 /** What each page is made from, so lastmod is the date its content last changed. */
 const sources: Record<PageKey, string[]> = {
-  home: ["src/data"],
+  home: ["src/data", "public/images"],
   rooms: ["src/data/rooms.ts", "public/images"],
   neighborhood: ["src/data/places.ts", "public/images"],
   gettingHere: ["src/data/places.ts"],

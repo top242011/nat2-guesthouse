@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { name, site, type Lang } from "@/config/property";
 import { getMessages } from "./i18n";
+import { picture } from "./images";
 import { absolute, asset, pageUrl, type PageKey } from "./urls";
 
 export const robots: Metadata["robots"] = site.indexable
@@ -20,7 +21,7 @@ export function social(lang: Lang, url: string, title: string, description: stri
     url: absolute(asset(`/og/og-${lang}.jpg`)),
     width: 1200,
     height: 630,
-    alt: getMessages(lang).meta.ogAlt,
+    alt: picture("hero", lang).alt,
   };
   return {
     openGraph: {

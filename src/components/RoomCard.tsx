@@ -21,7 +21,7 @@ export function RoomCard({ room, lang, full = false }: Props) {
   ];
   return (
     <li className="room card" id={full ? room.id : undefined} data-cool={room.cooling} data-bath={room.bathroom}>
-      {full && <Picture name={room.image as ImageName} lang={lang} className="room-img" />}
+      {full && <Picture name={room.image as ImageName} lang={lang} sizes="(min-width: 48rem) 22rem, 100vw" className="room-img" />}
       <div className="room-body">
         <h3>{roomName(room, lang)}</h3>
         {full && <p>{roomBlurb(room, lang)}</p>}

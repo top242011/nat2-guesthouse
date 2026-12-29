@@ -67,6 +67,13 @@ export const hours = {
   quiet: { from: "22:00", to: "08:00" },
 };
 
+/**
+ * The sign says "2:4 Haus Cafe'", the owner's brief calls the restaurant "NAT2".
+ * Until the owner decides, the site says "our on-site cafe and restaurant".
+ * Put the decided name here to show it as the heading on the home page.
+ */
+export const cafeName = "unconfirmed" as string;
+
 export const totalRooms = 40;
 export const officialStarClass = 2;
 
