@@ -91,7 +91,7 @@
     .hero-img { order: 2; aspect-ratio: auto; max-height: none; height: 100%; }
     .hero-img img { position: absolute; inset: 0; object-position: 12% center; }
     .hero-img::after { inset: 0 auto 0 0; height: auto; width: 7%; background: linear-gradient(90deg, #1f1b18, transparent); }
-    .hero-text { align-self: center; justify-self: end; max-width: 34rem; padding-inline: 1.25rem 2rem; }
+    .hero-text { align-self: center; max-width: none; padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)) 2rem; }
     .hero h1 { font-size: clamp(2.25rem, 3.5vw, 3.25rem); }
   }
 
