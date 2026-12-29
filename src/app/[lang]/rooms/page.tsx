@@ -23,7 +23,10 @@ export default async function Rooms({ params }: Props) {
     <PageShell lang={lang} page="rooms" schema={hotelRooms(lang)}>
       <PageHead title={t.h1} lead={t.lead} />
 
-      <section className="wrap section-tight" aria-label={t.listLabel}>
+      <section className="wrap section-tight" aria-labelledby="types-h">
+        <h2 id="types-h" className="sr-only">
+          {t.listLabel}
+        </h2>
         <RoomList lang={lang} full />
       </section>
 

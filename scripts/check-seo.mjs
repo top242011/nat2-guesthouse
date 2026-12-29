@@ -175,6 +175,7 @@ for (const { file, lang, page, isRoot } of expected) {
         shows(item.checkoutTime, "checkoutTime");
         expect(new RegExp(`(^|\\D)${item.numberOfRooms}(\\s*rooms| ห้อง)`).test(visible), "numberOfRooms is not visible");
         for (const feature of item.amenityFeature ?? []) shows(feature.name, "amenity");
+        if ("petsAllowed" in item) shows(lang === "th" ? "รับสัตว์เลี้ยง" : "Pets allowed", "petsAllowed");
         for (const link of item.sameAs ?? [])
           expect(body.querySelector(`a[href="${link}"]`), `sameAs ${link} is not linked on the page`);
         for (const offer of item.makesOffer ?? [])

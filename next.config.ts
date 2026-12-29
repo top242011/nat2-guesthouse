@@ -6,7 +6,7 @@ const config: NextConfig = {
   trailingSlash: true,
   basePath: site.basePath,
   images: { unoptimized: true },
-  experimental: { globalNotFound: true, inlineCss: true },
+  experimental: { globalNotFound: true },
 };
 
 export default config;

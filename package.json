@@ -6,8 +6,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/make-root.mjs && next dev",
+    "build": "node scripts/make-root.mjs && next build",
     "lint": "eslint . && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",

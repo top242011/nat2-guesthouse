@@ -1,4 +1,4 @@
-import { contact, hours, totalRooms } from "@/config/property";
+import { contact, hours, policies, roomPrices, totalRooms } from "@/config/property";
 import { mrtSamYot, sights } from "@/data/places";
 import { rooms } from "@/data/rooms";
 import { addressLine, guestsLabel, orderedPhones, roomName } from "@/lib/facts";
@@ -13,6 +13,14 @@ export function GET() {
     const p = sights.find((s) => s.id === id)!;
     return `${range(p.metres)} m, ${range(p.minutes)} minutes on foot`;
   };
+  const unconfirmed = [
+    policies.pets === "unconfirmed" && "pets",
+    policies.lift === "unconfirmed" && "lift",
+    policies.nightReception === "unconfirmed" && "night front desk",
+    policies.cardPayment === "unconfirmed" && "card payment",
+    policies.mainPhone === "unconfirmed" && "which phone number is the main one",
+    Object.values(roomPrices).some((price) => !price) && "prices",
+  ].filter(Boolean);
   const text = `# NAT 2 Guesthouse (ณัฐ 2 เกสเฮาส์)
 
 > ${t.hero.lead}
@@ -28,11 +36,10 @@ export function GET() {
 - Quiet hours: ${hours.quiet.from}–${hours.quiet.to}
 - Parking: none on site
 - Beds: firm, traditional Thai mattresses
-- Khaosan Road: ${walk("khaosan")}
+${policies.pets === "unconfirmed" ? "" : `- Pets: ${policies.pets === "yes" ? "allowed" : "not allowed"}\n`}${policies.lift === "unconfirmed" ? "" : `- Lift: ${policies.lift}\n`}- Khaosan Road: ${walk("khaosan")}
 - Grand Palace and Wat Phra Kaew: ${walk("grandPalace")}
 - MRT Sam Yot: ${range(mrtSamYot.metres)} m, about ${range(mrtSamYot.minutes)} minutes on foot
-- Not confirmed (ask the guesthouse before booking): pets, lift, night front desk, card payment, prices
-
+${unconfirmed.length ? `- Not confirmed (ask the guesthouse before booking): ${unconfirmed.join(", ")}\n` : ""}
 ## Room types
 ${rooms
   .map(

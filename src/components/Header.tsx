@@ -27,7 +27,7 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <a href={href(lang)} className="brand" aria-label={t.brandHome} aria-current={page === "home" ? "page" : undefined}>
+        <a href={href(lang)} className="brand" aria-current={page === "home" ? "page" : undefined}>
           <Postbox className="h-8 w-6 shrink-0" />
           <span>
             <span className="brand-name">NAT 2</span>
@@ -40,7 +40,7 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
         </nav>
 
         <div className="header-actions">
-          <a href={href(other, page)} hrefLang={other} lang={other} className="lang" aria-label={t.switchAria}>
+          <a href={href(other, page)} hrefLang={other} lang={other} className="lang">
             <Languages size={18} aria-hidden="true" />
             {t.switchTo}
           </a>

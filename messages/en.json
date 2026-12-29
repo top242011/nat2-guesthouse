@@ -39,9 +39,7 @@
     "menu": "Menu",
     "skip": "Skip to content",
     "switchTo": "ไทย",
-    "switchAria": "ดูหน้านี้เป็นภาษาไทย",
-    "breadcrumbs": "Breadcrumbs",
-    "brandHome": "NAT 2 Guesthouse, home"
+    "breadcrumbs": "Breadcrumbs"
   },
   "hero": {
     "kicker": "Soi Post Office · Phra Nakhon · Bangkok",
@@ -162,6 +160,8 @@
     "laundry": "Laundry service",
     "parking": "On-site parking",
     "lift": "Lift",
+    "pets": "Pets allowed",
+    "yes": "Yes",
     "none": "Not available"
   },
   "neighborhood": {

@@ -39,9 +39,7 @@
     "menu": "เมนู",
     "skip": "ข้ามไปยังเนื้อหา",
     "switchTo": "EN",
-    "switchAria": "Read this page in English",
-    "breadcrumbs": "ตำแหน่งหน้า",
-    "brandHome": "ณัฐ 2 เกสเฮาส์ หน้าแรก"
+    "breadcrumbs": "ตำแหน่งหน้า"
   },
   "hero": {
     "kicker": "ซอยไปรษณีย์ราชดำเนิน · เขตพระนคร · กรุงเทพฯ",
@@ -162,6 +160,8 @@
     "laundry": "บริการซักรีด",
     "parking": "ที่จอดรถในที่พัก",
     "lift": "ลิฟต์",
+    "pets": "รับสัตว์เลี้ยง",
+    "yes": "มี",
     "none": "ไม่มี"
   },
   "neighborhood": {

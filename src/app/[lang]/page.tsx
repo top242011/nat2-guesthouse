@@ -7,6 +7,7 @@ import { PageShell } from "@/components/PageShell";
 import { Picture } from "@/components/Picture";
 import { Postmark } from "@/components/Postmark";
 import { RoomList } from "@/components/RoomList";
+import { policies } from "@/config/property";
 import { sights } from "@/data/places";
 import { faqItems } from "@/lib/facts";
 import { getMessages, range, type Lang } from "@/lib/i18n";
@@ -121,6 +122,17 @@ export default async function Home({ params }: Props) {
                 {t.amenities[key]}
               </li>
             ))}
+            {(["lift", "pets"] as const).map((key) => {
+              const value = policies[key];
+              if (value === "unconfirmed") return null;
+              const Icon = value === "yes" ? Check : X;
+              return (
+                <li key={key} className={value === "no" ? "amenity-no" : undefined}>
+                  <Icon size={18} aria-hidden="true" />
+                  {t.amenities[key]}: {value === "yes" ? t.amenities.yes : t.amenities.none}
+                </li>
+              );
+            })}
             <li className="amenity-no">
               <X size={18} aria-hidden="true" />
               {t.amenities.parking}: {t.amenities.none}
