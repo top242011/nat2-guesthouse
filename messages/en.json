@@ -68,7 +68,7 @@
     "h2": "Rooms, told as they are",
     "homeIntro": "Pick by the two things that change your night most: how the room is cooled and where the bathroom is.",
     "allRooms": "Compare all rooms",
-    "h1": "Rooms at NAT 2: fan or air-con, shared or private bathroom",
+    "h1": "Rooms at NAT 2: fan or air-con, shared or private bathroom",
     "lead": "NAT 2 has six room types: fan rooms with shared or private bathrooms, air-conditioned rooms with private bathrooms, and a 23 sqm Double Bed Room. Single, twin and double layouts sleep one to three guests. Mattresses are firm, in the traditional Thai way. Send us your dates to ask tonight's price.",
     "listLabel": "Room types",
     "filtersLabel": "Show rooms with",
@@ -89,9 +89,9 @@
     "guestsLabel": "Guests",
     "sizeLabel": "Size",
     "size": "{size} sqm",
-    "guestsExact": "{max}",
-    "guestsRange": "{min}–{max}",
-    "guestsMax": "up to {max}",
+    "guestsExact": "Sleeps {max}",
+    "guestsRange": "Sleeps {min}–{max}",
+    "guestsMax": "Sleeps up to {max}",
     "bed": {
       "single": "Single bed",
       "twin": "Twin beds",
@@ -168,7 +168,7 @@
     "h2": "Old Bangkok, on foot",
     "homeIntro": "The lane puts you between Banglamphu's food stalls and the royal old town.",
     "homeLink": "See every walk and where to eat",
-    "h1": "What you can walk to from NAT 2 Guesthouse",
+    "h1": "What you can walk to from NAT 2 Guesthouse",
     "lead": "From NAT 2 you can walk to Khaosan Road in {khaosanMin} minutes, Democracy Monument in about {democracyMin}, and the Grand Palace and Wat Phra Kaew in about {palaceMin}. Wat Bowonniwet is {watBowonM} metres away. Banglamphu street food and several Thai restaurants are close by too.",
     "tabsLabel": "Guide sections",
     "tabAll": "Show all",
@@ -178,7 +178,7 @@
     "sightsH2": "Sights and walking times",
     "foodH2": "Where to eat nearby",
     "foodIntro": "Names to look for when you head out. Opening days change, so check before you set off.",
-    "transitH2": "Buses and trains from the door",
+    "transitH2": "Buses and trains",
     "transitLink": "Airport and station directions, step by step",
     "tableCaption": "Walking distance from NAT 2 Guesthouse",
     "place": "Place",
@@ -212,7 +212,7 @@
     "h2": "Getting here",
     "homeIntro": "Three common ways in. Save the Thai address before you land.",
     "homeLink": "Full directions and taxi card",
-    "h1": "How to get to NAT 2 Guesthouse from the airports and MRT",
+    "h1": "How to get to NAT 2 Guesthouse from the airports and MRT",
     "lead": "From Suvarnabhumi Airport (BKK), the S1 bus runs to the Democracy Monument and Khaosan area for {s1Fare} baht, cash only, taking {s1Minutes} minutes. From Don Mueang (DMK), take a taxi or Grab for about {dmkKm} km. The nearest MRT station is Sam Yot, about {samYotMin} minutes on foot.",
     "bkk": {
       "h2": "Suvarnabhumi Airport (BKK): S1 bus",
@@ -324,7 +324,7 @@
   "faq": {
     "h2": "Questions guests ask",
     "all": "All questions and answers",
-    "h1": "Questions guests ask before booking NAT 2",
+    "h1": "Questions guests ask before booking NAT 2",
     "lead": "Check-in at NAT 2 Guesthouse is {checkInFrom}–{checkInTo} and check-out is {checkOutFrom}–{checkOutTo}, with quiet hours from {quietFrom} to {quietTo}. Rooms come with a fan or air-conditioning, and a shared or private bathroom. Below are short, direct answers, including what to ask us about before you book.",
     "items": {
       "checkIn": { "q": "What time is check-in?", "a": "Check-in is from {checkInFrom} to {checkInTo}." },
@@ -400,7 +400,7 @@
     "area-food": { "drawing": "Drawing of a street food cart with steaming pots", "photo": "Street food in Banglamphu" }
   },
   "root": {
-    "h1": "NAT 2 Guesthouse",
+    "h1": "NAT 2 Guesthouse",
     "text": "A guesthouse on Soi Post Office, Phra Nakhon, Bangkok. Opening the English site…",
     "en": "Continue in English",
     "th": "เข้าสู่เว็บไซต์ภาษาไทย"

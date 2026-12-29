@@ -114,7 +114,7 @@ const streetSign = (x, y) =>
 
 const lamp = (x, y, h) =>
   `<circle cx="${x + 40}" cy="${y + 22}" r="84" fill="${C.glow}" opacity=".13"/><circle cx="${x + 40}" cy="${y + 22}" r="44" fill="${C.glow}" opacity=".2"/>` +
-  path(`M${x} ${y + h}V${y}h40v10`, "none", `stroke="${C.ink}" stroke-width="7" fill="none"`) +
+  path(`M${x} ${y + h}V${y}h40v10`, "none", `stroke="${C.ink}" stroke-width="7"`) +
   path(`M${x + 20} ${y + 10}h40l-10 26h-20z`, C.glow);
 
 function sky(w, h) {
@@ -214,7 +214,7 @@ const aircon = (x, y) =>
   path(`M${x + 18} ${y + 46}h174`) +
   circle(x + 180, y + 20, 5, C.sage, "") +
   times(3, (i) =>
-    path(`M${x + 40 + i * 62} ${y + 82}q14 16 0 32t0 32`, "none", `stroke="${C.blue}" stroke-width="5" fill="none" stroke-linecap="round"`),
+    path(`M${x + 40 + i * 62} ${y + 82}q14 16 0 32t0 32`, "none", `stroke="${C.blue}" stroke-width="5" stroke-linecap="round"`),
   );
 
 const bathDoor =
@@ -269,7 +269,7 @@ const poolTable =
   ball(586, 538, C.clay) +
   ball(590, 610, C.terra) +
   ball(790, 590, C.white) +
-  path("M815 600L1150 760", "none", `stroke="#d9b07a" stroke-width="12" stroke-linecap="round" fill="none"`);
+  path("M815 600L1150 760", "none", `stroke="#d9b07a" stroke-width="12" stroke-linecap="round"`);
 
 const daySky = (color = "#f3d9ae") => rect(0, 0, 800, 600, color, "") + circle(660, 110, 46, C.amber, "");
 
@@ -309,7 +309,7 @@ const democracy =
 const roof = (x, y, w, h) =>
   path(`M${x} ${y}L${x + w / 2} ${y - h}L${x + w} ${y}Z`, C.clay) +
   path(`M${x + 22} ${y - 6}L${x + w / 2} ${y - h + 24}L${x + w - 22} ${y - 6}Z`, C.sage) +
-  path(`M${x} ${y}q-22 -6 -24 -30M${x + w} ${y}q22 -6 24 -30M${x + w / 2} ${y - h}q-4 -26 10 -40`, "none", `stroke="${C.amber}" stroke-width="7" fill="none" stroke-linecap="round"`);
+  path(`M${x} ${y}q-22 -6 -24 -30M${x + w} ${y}q22 -6 24 -30M${x + w / 2} ${y - h}q-4 -26 10 -40`, "none", `stroke="${C.amber}" stroke-width="7" stroke-linecap="round"`);
 const palace =
   daySky("#bfd8da") +
   roof(90, 330, 300, 150) +
@@ -325,7 +325,7 @@ const palace =
   path("M0 510H800");
 
 const steam = (x, y) =>
-  path(`M${x} ${y}q-18 -22 0 -44t0 -44`, "none", `stroke="${C.ink}" stroke-width="4" opacity=".45" fill="none" stroke-linecap="round"`);
+  path(`M${x} ${y}q-18 -22 0 -44t0 -44`, "none", `stroke="${C.ink}" stroke-width="4" opacity=".45" stroke-linecap="round"`);
 const foodCart =
   rect(0, 0, 800, 600, "#f1e3c8", "") +
   rect(0, 490, 800, 110, "#8b7d70", "") +

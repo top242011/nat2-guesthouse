@@ -36,6 +36,26 @@ const load = (file) => {
   return docs.get(file);
 };
 
+/** A picture that exists but does not decode still shows as broken. */
+function checkPicture(file) {
+  if (file.endsWith(".jpg") || file.endsWith(".png")) {
+    const magic = readFileSync(file).subarray(0, 4).toString("hex");
+    expect(file.endsWith(".jpg") ? magic.startsWith("ffd8") : magic === "89504e47", `not a real picture: ${file}`);
+    return;
+  }
+  if (!file.endsWith(".svg")) return;
+  const open = [];
+  const source = readFileSync(file, "utf8");
+  for (const [tag, closing, name, attributes, selfClosing] of source.matchAll(/<(\/?)([\w:-]+)((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g)) {
+    const names = [...attributes.matchAll(/([\w:-]+)\s*=\s*(?:"[^"]*"|'[^']*')/g)].map((m) => m[1]);
+    if (new Set(names).size !== names.length) return bad(`broken SVG ${file}: attribute twice in ${tag.slice(0, 60)}`);
+    if (closing) {
+      if (open.pop() !== name) return bad(`broken SVG ${file}: </${name}> does not match`);
+    } else if (!selfClosing) open.push(name);
+  }
+  expect(open.length === 0 && source.startsWith("<svg") && !/&(?!\w+;|#)/.test(source), `broken SVG ${file}`);
+}
+
 /** Follows an address that points into this site to the file it serves. */
 function checkTarget(raw, fromFile, label) {
   if (!raw || /^(tel:|mailto:|data:)/.test(raw)) return;
@@ -50,6 +70,7 @@ function checkTarget(raw, fromFile, label) {
     file = path.join(OUT, clean.slice(BASE.length));
     if (clean.endsWith("/")) file = path.join(file, "index.html");
     if (!existsSync(file) || !statSync(file).isFile()) return bad(`broken ${label}: ${raw}`);
+    checkPicture(file);
   }
   if (fragment && file.endsWith(".html")) {
     expect(load(file).querySelector(`[id="${fragment}"]`), `${label} "${raw}" points to a missing anchor`);

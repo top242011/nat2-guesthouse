@@ -106,9 +106,9 @@ export function InquiryForm({ lang, t, rooms, phones, whatsapp, lineId, messenge
             aria-describedby="arrival-hint"
           />
         </label>
-        <label className="field-wide">
-          <span>{t.room}</span>
-          <select value={room} onChange={(e) => setRoom(e.target.value)}>
+        <div className="field-wide">
+          <label htmlFor="ask-room">{t.room}</label>
+          <select id="ask-room" value={room} onChange={(e) => setRoom(e.target.value)}>
             <option value="">{t.anyRoom}</option>
             {rooms.map((r) => (
               <option key={r.id} value={r.id}>
@@ -116,7 +116,7 @@ export function InquiryForm({ lang, t, rooms, phones, whatsapp, lineId, messenge
               </option>
             ))}
           </select>
-        </label>
+        </div>
         <p id="arrival-hint" className="field-wide hint" role="status">
           {late ? <strong>{t.lateWarn}</strong> : t.arrivalHint}
         </p>
@@ -126,10 +126,8 @@ export function InquiryForm({ lang, t, rooms, phones, whatsapp, lineId, messenge
       </div>
 
       <div className="outbox">
-        <label>
-          <span>{t.messageLabel}</span>
-          <textarea readOnly rows={9} value={message} />
-        </label>
+        <label htmlFor="ask-message">{t.messageLabel}</label>
+        <textarea id="ask-message" readOnly rows={9} value={message} />
         <noscript>
           <p className="hint">{t.noScript}</p>
         </noscript>

@@ -38,7 +38,7 @@ export default async function Home({ params }: Props) {
       <section className="hero" aria-labelledby="hero-h">
         <picture>
           {!hero.isPhoto && <source media="(max-width: 767px)" srcSet={asset("/images/hero-tall.svg")} />}
-          {/* eslint-disable-next-line @next/next/no-img-element -- <picture> picks the portrait drawing on phones */}
+          {/* A plain <picture> picks the portrait drawing on phones. */}
           <img src={hero.src} alt={hero.alt} width={1600} height={900} fetchPriority="high" className="hero-img" />
         </picture>
         <div className="wrap hero-text">
